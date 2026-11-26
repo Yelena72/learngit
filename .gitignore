@@ -1,0 +1,17 @@
+# Visual Studio 生成目录
+.vs/
+x64/
+Debug/
+Release/
+
+# 编译中间产物
+*.obj
+*.pdb
+*.ilk
+*.exe
+*.tlog
+*.user
+*.ipch
+
+# 其他
+*.log
