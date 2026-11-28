@@ -40,12 +40,12 @@ double averageScore(const vector<Student>& students) {
         return 0.0;
     }
 
-    int total = 0;
+    double total = 0.0;
     for (const auto& s : students) {
         total += s.score;
     }
 
-    return total / students.size();
+    return total / static_cast<double>(students.size());
 }
 
 void sortByScore(vector<Student>& students) {
