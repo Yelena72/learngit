@@ -1,22 +1,51 @@
 #include "Student.h"
 
+#include <iomanip>
 #include <iostream>
 
 using namespace std;
 
 void addStudent(vector<Student>& students) {
-    // TODO: 待实现
-    cout << "录入功能尚未实现" << endl;
+    Student s{};
+    cout << "请输入学号: ";
+    cin >> s.id;
+    cout << "请输入姓名: ";
+    cin >> s.name;
+    cout << "请输入成绩: ";
+    cin >> s.score;
+
+    students.push_back(s);
+    cout << "已录入学生: " << s.name << endl;
 }
 
 void printAll(const vector<Student>& students) {
-    // TODO: 待实现
-    cout << "列表功能尚未实现" << endl;
+    if (students.empty()) {
+        cout << "暂无学生记录" << endl;
+        return;
+    }
+
+    cout << left << setw(10) << "学号"
+        << setw(14) << "姓名"
+        << setw(8) << "成绩" << endl;
+
+    for (const auto& s : students) {
+        cout << left << setw(10) << s.id
+            << setw(14) << s.name
+            << fixed << setprecision(1) << s.score << endl;
+    }
 }
 
 double averageScore(const vector<Student>& students) {
-    // TODO: 待实现
-    return 0.0;
+    if (students.empty()) {
+        return 0.0;
+    }
+
+    int total = 0;
+    for (const auto& s : students) {
+        total += s.score;
+    }
+
+    return total / students.size();
 }
 
 void sortByScore(vector<Student>& students) {
