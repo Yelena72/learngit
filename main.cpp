@@ -11,7 +11,7 @@ int main() {
     int choice = -1;
 
     while (true) {
-        cout << "===== 学生成绩管理系统 v1.0 =====" << endl;
+        cout << "===== 成绩管理平台 v2.0 =====" << endl;
         cout << "1. 录入学生" << endl;
         cout << "2. 显示全部" << endl;
         cout << "3. 计算平均分" << endl;
