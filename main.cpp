@@ -1,3 +1,4 @@
+#include <iomanip>
 #include <iostream>
 #include <vector>
 
@@ -15,6 +16,7 @@ int main() {
         cout << "2. 显示全部" << endl;
         cout << "3. 计算平均分" << endl;
         cout << "4. 按成绩排序" << endl;
+        cout << "5. 按学号查询" << endl;
         cout << "0. 退出" << endl;
         cout << "请选择: ";
 
@@ -36,6 +38,21 @@ int main() {
             sortByScore(students);
             printAll(students);
             break;
+        case 5:
+        {
+            int id = 0;
+            cout << "请输入要查询的学号: ";
+            cin >> id;
+            const Student* p = findById(students, id);
+            if (p != nullptr) {
+                cout << "找到学生: " << p->id << "  " << p->name << "  "
+                     << fixed << setprecision(1) << p->score << endl;
+            }
+            else {
+                cout << "未找到学号为 " << id << " 的学生" << endl;
+            }
+            break;
+        }
         case 0:
             cout << "再见" << endl;
             return 0;

@@ -15,5 +15,6 @@ void addStudent(std::vector<Student>& students);
 void printAll(const std::vector<Student>& students);
 double averageScore(const std::vector<Student>& students);
 void sortByScore(std::vector<Student>& students);
+const Student* findById(const std::vector<Student>& students, int id);
 
 #endif // STUDENT_H
