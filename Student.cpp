@@ -1,5 +1,6 @@
 #include "Student.h"
 
+#include <algorithm>
 #include <iomanip>
 #include <iostream>
 
@@ -49,6 +50,7 @@ double averageScore(const vector<Student>& students) {
 }
 
 void sortByScore(vector<Student>& students) {
-    // TODO: 待实现
-    cout << "排序功能尚未实现" << endl;
+    sort(students.begin(), students.end(),
+        [](const Student& a, const Student& b) { return a.score > b.score; });
+    cout << "已按成绩从高到低排序" << endl;
 }
