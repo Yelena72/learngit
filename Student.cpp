@@ -54,3 +54,12 @@ void sortByScore(vector<Student>& students) {
         [](const Student& a, const Student& b) { return a.score > b.score; });
     cout << "已按成绩从高到低排序" << endl;
 }
+
+const Student* findById(const vector<Student>& students, int id) {
+    for (const auto& s : students) {
+        if (s.id == id) {
+            return &s;
+        }
+    }
+    return nullptr;
+}
